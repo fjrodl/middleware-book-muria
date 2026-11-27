@@ -1,4 +1,6 @@
-# Web del libro - Middleware para Robótica e Inteligencia Artificial (MURIA)
+# Web del libro - Middleware para Robótica e Inteligencia Artificial
+
+Asignatura: **Middleware para el Diseño de Software en Robots** — Máster Universitario en Robótica e Inteligencia Artificial, Universidad de León.
 
 Sitio estático (una sola página) para presentar los dos volúmenes del libro y sus diapositivas,
 pensado para publicarse con **GitHub Pages**.
