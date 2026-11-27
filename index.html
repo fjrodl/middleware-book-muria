@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Middleware para Robótica e Inteligencia Artificial (MURIA) - Libro</title>
+  <meta name="description" content="Libro universitario en dos volúmenes sobre middleware y frameworks para robótica e inteligencia artificial. Descarga gratuita de los PDFs y diapositivas por capítulo, práctica y apéndice." />
+  <meta name="keywords" content="middleware robótico, ROS 1, ROS 2, YARP, OROCOS, NAOqi, RoboComp, DORA, MAGPIE, OpenRR, Copper-rs, Zenoh, iceoryx2, Hiroz, LeRobot, MURIA, Universidad de León" />
+  <meta name="author" content="Francisco J. Rodríguez Lera" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#950000" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="book" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:title" content="Middleware para Robótica e Inteligencia Artificial (MURIA)" />
+  <meta property="og:description" content="Libro universitario en dos volúmenes sobre middleware y frameworks para robótica e inteligencia artificial. Descarga gratuita de los PDFs y diapositivas." />
+  <meta property="og:image" content="img/book_cover_fundamentos.png" />
+  <meta property="og:image:alt" content="Portada del Volumen I: Fundamentos y Abstracciones" />
+  <meta property="book:author" content="Francisco J. Rodríguez Lera" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Middleware para Robótica e Inteligencia Artificial (MURIA)" />
+  <meta name="twitter:description" content="Libro universitario en dos volúmenes sobre middleware y frameworks para robótica e inteligencia artificial." />
+  <meta name="twitter:image" content="img/book_cover_fundamentos.png" />
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Book",
+    "name": "Middleware para Robótica e Inteligencia Artificial",
+    "alternateName": "Middleware y Frameworks Robóticos",
+    "image": "img/book_cover_fundamentos.png",
+    "description": "Libro universitario en dos volúmenes sobre middleware y frameworks para robótica e inteligencia artificial.",
+    "inLanguage": "es",
+    "datePublished": "2026",
+    "version": "2 volúmenes",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Francisco J. Rodríguez Lera",
+        "affiliation": { "@type": "Organization", "name": "Universidad de León" }
+      }
+    ],
+    "publisher": {
+      "@type": "Organization",
+      "name": "Universidad de León"
+    },
+    "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "isAccessibleForFree": true,
+    "encodingFormat": "application/pdf",
+    "about": [
+      { "@type": "Thing", "name": "Middleware robótico" },
+      { "@type": "Thing", "name": "Sistemas distribuidos" },
+      { "@type": "Thing", "name": "ROS 2" },
+      { "@type": "Thing", "name": "Robótica" }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <img src="img/ule.png" alt="Universidad de León" />
+    <div>
+      <div class="header-title">Middleware para Robótica e Inteligencia Artificial</div>
+      <div class="header-subtitle">Libro · Universidad de León · MURIA</div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="book-covers">
+      <div class="book-cover-item">
+        <a class="book-cover-link" href="pdf/fundamentos.pdf" download="fundamentos.pdf" title="Descargar el Volumen I en PDF">
+          <img src="img/book_cover_fundamentos.png" alt="Portada del Volumen I: Fundamentos y Abstracciones" />
+        </a>
+        <p class="book-cover-hint">&#8595; Vol. I — Fundamentos</p>
+      </div>
+      <div class="book-cover-item">
+        <a class="book-cover-link" href="pdf/practicas.pdf" download="practicas.pdf" title="Descargar el Volumen II en PDF">
+          <img src="img/book_cover_practicas.png" alt="Portada del Volumen II: Implementación y Prácticas" />
+        </a>
+        <p class="book-cover-hint">&#8595; Vol. II — Prácticas</p>
+      </div>
+    </div>
+
+    <div class="hero-info">
+      <h1>Middleware para Robótica e Inteligencia Artificial</h1>
+      <p class="subtitle">Fundamentos y Abstracciones · Implementación y Prácticas</p>
+
+      <dl class="book-meta">
+        <dt>Autor</dt>
+        <dd>Francisco J. Rodríguez Lera</dd>
+        <dt>Volúmenes</dt>
+        <dd>I — Fundamentos y Abstracciones; II — Implementación y Prácticas</dd>
+        <dt>Institución</dt>
+        <dd>Universidad de León</dd>
+        <dt>Programa</dt>
+        <dd>Máster en Robótica e Inteligencia Artificial (MURIA)</dd>
+        <dt>Edición</dt>
+        <dd>2026</dd>
+        <dt>Licencia</dt>
+        <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a></dd>
+      </dl>
+
+      <p class="hero-desc">
+        Manual universitario en dos volúmenes sobre middleware y frameworks para robótica e
+        inteligencia artificial. El Volumen I cubre los fundamentos de los sistemas distribuidos,
+        los modelos de comunicación, las abstracciones y los conceptos transversales del middleware
+        (tiempo real, concurrencia, IDL y transformaciones). El Volumen II implementa y compara
+        ROS 1, ROS 2, YARP, OROCOS, NAOqi, RoboComp, DORA, MAGPIE, OpenRR, Copper-rs,
+        Zenoh/iceoryx2, Hiroz y LeRobot, con prácticas de laboratorio y apéndices de configuración,
+        glosario y referencias.
+      </p>
+
+      <div class="hero-buttons">
+        <a class="button" href="pdf/fundamentos.pdf" download="fundamentos.pdf">&#8595;&nbsp; Descargar Volumen I (PDF)</a>
+        <a class="button" href="pdf/practicas.pdf" download="practicas.pdf">&#8595;&nbsp; Descargar Volumen II (PDF)</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOBRE LOS LIBROS -->
+  <section id="sobre">
+    <h2>Sobre los libros</h2>
+    <p class="section-intro">
+      Dos volúmenes complementarios: uno centrado en los conceptos y criterios de diseño;
+      otro en las tecnologías y su aplicación práctica.
+    </p>
+    <div class="cards-grid">
+      <div class="card">
+        <h3>Volumen I — Fundamentos y Abstracciones</h3>
+        <ul>
+          <li><strong>Parte I — Fundamentos de sistemas distribuidos</strong>
+            <ul>
+              <li>Capítulo 1 — Introducción a los sistemas distribuidos</li>
+              <li>Capítulo 2 — Modelos de comunicación y patrones de interacción</li>
+              <li>Capítulo 3 — Desafíos de los Sistemas Distribuidos</li>
+              <li>Capítulo 4 — Abstracciones y arquitecturas de middleware para robótica</li>
+            </ul>
+          </li>
+          <li><strong>Parte II — Conceptos transversales de middleware</strong>
+            <ul>
+              <li>Capítulo 5 — Middleware vs Framework</li>
+              <li>Capítulo 6 — Tiempo Real en Middleware</li>
+              <li>Capítulo 7 — Concurrencia y Paralelismo</li>
+              <li>Capítulo 8 — IDL y Librerías Base</li>
+              <li>Capítulo 9 — Transformaciones de Coordenadas (TFs)</li>
+            </ul>
+          </li>
+          <li><strong>Parte III — Criterios, evaluación y evolución</strong>
+            <ul>
+              <li>Capítulo 10 — Comparación de Arquitecturas</li>
+              <li>Capítulo 11 — Comparación de Características</li>
+              <li>Capítulo 12 — Evaluación Experimental de Middlewares</li>
+              <li>Capítulo 13 — Evolución histórica de capacidades</li>
+              <li>Capítulo 14 — Glosario y referencias</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Volumen II — Implementación y Prácticas</h3>
+        <ul>
+          <li><strong>Herramientas y configuración</strong>
+            <ul>
+              <li>Capítulo 1 — Herramientas de desarrollo, compilación y dependencias</li>
+              <li>Capítulo 2 — Configuración de entornos, ejecución y tiempo real</li>
+            </ul>
+          </li>
+          <li><strong>Middlewares y frameworks</strong>
+            <ul>
+              <li>Capítulo 3 — ROS (Robot Operating System)</li>
+              <li>Capítulo 4 — ROS 2</li>
+              <li>Capítulo 5 — YARP (Yet Another Robot Platform)</li>
+              <li>Capítulo 6 — OROCOS (Open Robot Control Software)</li>
+              <li>Capítulo 7 — NaoQi/Qi (SoftBank Robotics)</li>
+              <li>Capítulo 8 — RoboComp (Robotics Component Framework)</li>
+              <li>Capítulo 9 — DORA (Dataflow-Oriented Robotic Architecture)</li>
+              <li>Capítulo 10 — MAGPIE (Message Abstraction &amp; General-Purpose Integration Engine)</li>
+              <li>Capítulo 11 — OpenRR: abstracción de interfaces y control robótico en Rust</li>
+              <li>Capítulo 12 — Copper-rs: ejecución de aplicaciones robóticas mediante grafos de tareas</li>
+              <li>Capítulo 13 — Zenoh e iceoryx2: distribución de datos y comunicación mediante memoria compartida</li>
+              <li>Capítulo 14 — Hiroz: compatibilidad de interfaces ROS 2 sobre Zenoh</li>
+              <li>Capítulo 15 — LeRobot: aprendizaje e integración robótica</li>
+            </ul>
+          </li>
+          <li><strong>Integración y comparación</strong>
+            <ul>
+              <li>Capítulo 16 — Puentes e integración entre tecnologías</li>
+              <li>Capítulo 17 — Comparación de características y evaluación experimental</li>
+            </ul>
+          </li>
+          <li><strong>Prácticas de laboratorio</strong>
+            <ul>
+              <li>Práctica 1 — Introducción a ROS</li>
+              <li>Práctica 2 — TurtleBot3 - Navegación y TFs</li>
+              <li>Práctica 3 — YARP - Puertos y Comunicación</li>
+              <li>Práctica 4 — ROS 2 - Transformaciones de Coordenadas</li>
+              <li>Práctica 5 — Robot RB1 - Despliegue Real</li>
+              <li>Práctica 6 — Evaluación de Latencia y Jitter</li>
+              <li>Práctica 7 — QoS, Executors y Callbacks en ROS 2</li>
+              <li>Práctica 8 — MAGPIE — streaming, RPC y pipeline multiproceso</li>
+            </ul>
+          </li>
+          <li><strong>Apéndices</strong>
+            <ul>
+              <li>Apéndice A — Configuración de Entornos</li>
+              <li>Apéndice B — Glosario de Términos</li>
+              <li>Apéndice C — Referencias y Recursos Adicionales</li>
+              <li>Apéndice D — Middleware y microservicios (versión anterior)</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIAPOSITIVAS -->
+  <section id="diapositivas">
+    <h2>Diapositivas</h2>
+    <p class="section-intro">
+      Materiales de clase en formato Beamer para cada concepto del Volumen I y cada tecnología,
+      práctica y apéndice del Volumen II. Haz clic en cualquier diapositiva para descargar el PDF.
+    </p>
+    <h3>Volumen I — Fundamentos y Abstracciones</h3>
+    <p class="group-title">Parte I — Fundamentos de sistemas distribuidos</p>
+    <div class="slides-grid">
+      <div class="slide-card">
+        <a href="pdf/slides/fundamentos/cap01-introduccion-sistemas-distribuidos.pdf" download="slides_cap01-introduccion-sistemas-distribuidos.pdf">
+          <img class="slide-thumbnail" src="img/slides/fundamentos/cap01-introduccion-sistemas-distribuidos.png" alt="Portada diapositivas Capítulo 1" />
+          <div class="slide-info">
+            <span class="slide-label">Capítulo 1</span>
+            <p class="slide-title">Introducción a los sistemas distribuidos</p>
+            <span class="slide-dl">&#8595; Descargar PDF</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="slide-card">
+        <a href="pdf/slides/fundamentos/cap02-modelos-comunicacion.pdf" download="slides_cap02-modelos-comunicacion.pdf">
+          <img class="slide-thumbnail" src="img/slides/fundamentos/cap02-modelos-comunicacion.png" alt="Portada diapositivas Capítulo 2" />
+          <div class="slide-info">
+            <span class="slide-label">Capítulo 2</span>
+            <p class="slide-title">Modelos de comunicación y patrones de interacción</p>
+            <span class="slide-dl">&#8595; Descargar PDF</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="slide-card">
+        <a href="pdf/slides/fundamentos/cap03-desafios-sistemas-distribuidos.pdf" download="slides_cap03-desafios-sistemas-distribuidos.pdf">
+          <img class="slide-thumbnail" src="img/slides/fundamentos/cap03-desafios-sistemas-distribuidos.png" alt="Portada diapositivas Capítulo 3" />
+          <div class="slide-info">
+            <span class="slide-label">Capítulo 3</span>
+            <p class="slide-title">Desafíos de los Sistemas Distribuidos</p>
+            <span class="slide-dl">&#8595; Descargar PDF</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="slide-card">
+        <a href="pdf/slides/fundamentos/cap04-abstracciones-arquitecturas-middleware.pdf" download="slides_cap04-abstracciones-arquitecturas-middleware.pdf">
+          <img class="slide-thumbnail" src="img/slides/fundamentos/cap04-abstracciones-arquitecturas-middleware.png" alt="Portada diapositivas Capítulo 4" />
+          <div class="slide-info">
+            <span class="slide-label">Capítulo 4</span>
+            <p class="slide-title">Abstracciones y arquitecturas de middleware para robótica</p>
+            <span class="slide-dl">&#8595; Descargar PDF</span>
+          </div>
+        </a>
+      </div>
+
+    </div>
+    <p class="group-title">Parte II — Conceptos transversales de middleware</p>
+    <div class="slides-grid">
+      <div class="slide-card">
+        <a href="pdf/slides/fundamentos/cap05-middleware-vs-framework.pdf" download="slides_cap05-middleware-vs-framework.pdf">
+          <img class="slide-thumbnail" src="img/slides/fundamentos/cap05-middleware-vs-framework.png" alt="Portada diapositivas Capítulo 5" />
+          <div class="slide-info">
+            <span class="slide-label">Capítulo 5</span>
+            <p class="slide-title">Middleware vs Framework</p>
+            <span class="slide-dl">&#8595; Descargar PDF</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="slide-card">
+        <a href="pdf/slides/fundamentos/cap06-tiempo-real-middleware.pdf" download="slides_cap06-tiempo-real-middleware.pdf">
+          <img class="slide-thumbnail" src="img/slides/fundamentos/cap06-tiempo-real-middleware.png" alt="Portada diapositivas Capítulo 6" />
+          <div class="slide-info">
+            <span class="slide-label">Capítulo 6</span>
+            <p class="slide-title">Tiempo Real en Middleware</p>
+            <span class="slide-dl">&#8595; Descargar PDF</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="slide-card">
+        <a href="pdf/slides/fundamentos/cap07-concurrencia-paralelismo.pdf" download="slides_cap07-concurrencia-paralelismo.pdf">
+          <img class="slide-thumbnail" src="img/slides/fundamentos/cap07-concurrencia-paralelismo.png" alt="Portada diapositivas Capítulo 7" />
+          <div class="slide-info">
+            <span class="slide-label">Capítulo 7</span>
+            <p class="slide-title">Concurrencia y Paralelismo</p>
+            <span class="slide-dl">&#8595; Descargar PDF</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="slide-card">
+        <a href="pdf/slides/fundamentos/cap08-idl-librerias-base.pdf" download="slides_cap08-idl-librerias-base.pdf">
+          <img class="slide-thumbnail" src="img/slides/fundamentos/cap08-idl-librerias-base.png" alt="Portada diapositivas Capítulo 8" />
+          <div class="slide-info">
+            <span class="slide-label">Capítulo 8</span>
+            <p class="slide-title">IDL y Librerías Base</p>
+            <span class="slide-dl">&#8595; Descargar PDF</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="slide-card">
+        <a href="pdf/slides/fundamentos/cap09-transformaciones-coordenadas.pdf" download="slides_cap09-transformaciones-coordenadas.pdf">
+          <img class="slide-thumbnail" src="img/slides/fundamentos/cap09-transformaciones-coordenadas.png" alt="Portada diapositivas Capítulo 9" />
+          <div class="slide-info">
+            <span class="slide-label">Capítulo 9</span>
+            <p class="slide-title">Transformaciones de Coordenadas (TFs)</p>
+            <span class="slide-dl">&#8595; Descargar PDF</span>
+          </div>
+        </a>
+      </div>
+
+    </div>
+    <p class="group-title">Parte III — Criterios, evaluación y evolución</p>
+    <div class="slides-grid">
+      <div class="slide-card">
+        <a href="pdf/slides/fundamentos/cap18-comparacion-arquitecturas.pdf" download="slides_cap18-comparacion-arquitecturas.pdf">
+          <img class="slide-thumbnail" src="img/slides/fundamentos/cap18-comparacion-arquitecturas.png" alt="Portada diapositivas Capítulo 10" />
+          <div class="slide-info">
+            <span class="slide-label">Capítulo 10</span>
+            <p class="slide-title">Comparación de Arquitecturas</p>
+            <span class="slide-dl">&#8595; Descargar PDF</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="slide-card">
+        <a href="pdf/slides/fundamentos/cap19-comparacion-caracteristicas.pdf" download="slides_cap19-comparacion-caracteristicas.pdf">
+          <img class="slide-thumbnail" src="img/slides/fundamentos/cap19-comparacion-caracteristicas.png" alt="Portada diapositivas Capítulo 11" />
+          <div class="slide-info">
+            <span class="slide-label">Capítulo 11</span>
+            <p class="slide-title">Comparación de Características</p>
+            <span class="slide-dl">&#8595; Descargar PDF</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="slide-card">
+        <a href="pdf/slides/fundamentos/cap20-evaluacion-experimental.pdf" download="slides_cap20-evaluacion-experimental.pdf">
+          <img class="slide-thumbnail" src="img/slides/fundamentos/cap20-evaluacion-experimental.png" alt="Portada diapositivas Capítulo 12" />
+          <div class="slide-info">
+            <span class="slide-label">Capítulo 12</span>
+            <p class="slide-title">Evaluación Experimental de Middlewares</p>
+            <span class="slide-dl">&#8595; Descargar PDF</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="slide-card">
+        <a href="pdf/slides/fundamentos/cap12-evolucion-capacidades.pdf" download="slides_cap12-evolucion-capacidades.pdf">
+          <img class="slide-thumbnail" src="img/slides/fundamentos/cap12-evolucion-capacidades.png" alt="Portada diapositivas Capítulo 13" />
+          <div class="slide-info">
+            <span class="slide-label">Capítulo 13</span>
+            <p class="slide-title">Evolución histórica de capacidades</p>
+            <span class="slide-dl">&#8595; Descargar PDF</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="slide-card">
+        <a href="pdf/slides/fundamentos/cap13-glosario-referencias.pdf" download="slides_cap13-glosario-referencias.pdf">
+          <img class="slide-thumbnail" src="img/slides/fundamentos/cap13-glosario-referencias.png" alt="Portada diapositivas Capítulo 14" />
+          <div class="slide-info">
+            <span class="slide-label">Capítulo 14</span>
+            <p class="slide-title">Glosario y referencias</p>
+            <span class="slide-dl">&#8595; Descargar PDF</span>
+          </div>
+        </a>
+      </div>
+
+    </div>
+    <h3>Volumen II — Implementación y Prácticas</h3>
+    <p class="group-title">Herramientas y configuración</p>
+    <div class="slides-grid">
+      <div class="slide-card">
+        <a href="pdf/slides/practicas/cap01-herramientas.pdf" download="slides_cap01-herramientas.pdf">
+          <img class="slide-thumbnail" src="img/slides/practicas/cap01-herramientas.png" alt="Portada diapositivas Capítulo 1" />
+          <div class="slide-info">
+            <span class="slide-label">Capítulo 1</span>
+            <p class="slide-title">Herramientas de desarrollo, compilación y dependencias</p>
+            <span class="slide-dl">&#8595; Descargar PDF</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="slide-card">
+        <a href="pdf/slides/practicas/cap02-configuracion.pdf" download="slides_cap02-configuracion.pdf">
+          <img class="slide-thumbnail" src="img/slides/practicas/cap02-configuracion.png" alt="Portada diapositivas Capítulo 2" />
+          <div class="slide-info">
+            <span class="slide-label">Capítulo 2</span>
+            <p class="slide-title">Configuración de entornos, ejecución y tiempo real</p>
+            <span class="slide-dl">&#8595; Descargar PDF</span>
+          </div>
+        </a>
+      </div>
+
+    </div>
+    <p class="group-title">Middlewares y frameworks</p>
+    <div class="slides-grid">
+      <div class="slide-card">
+        <a href="pdf/slides/practicas/cap03-ros1.pdf" download="slides_cap03-ros1.pdf">
+          <img class="slide-thumbnail" src="img/slides/practicas/cap03-ros1.png" alt="Portada diapositivas Capítulo 3" />
+          <div class="slide-info">
+            <span class="slide-label">Capítulo 3</span>
+            <p class="slide-title">ROS (Robot Operating System)</p>
+            <span class="slide-dl">&#8595; Descargar PDF</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="slide-card">
+        <a href="pdf/slides/practicas/cap04-ros2.pdf" download="slides_cap04-ros2.pdf">
+          <img class="slide-thumbnail" src="img/slides/practicas/cap04-ros2.png" alt="Portada diapositivas Capítulo 4" />
+          <div class="slide-info">
+            <span class="slide-label">Capítulo 4</span>
+            <p class="slide-title">ROS 2</p>
+            <span class="slide-dl">&#8595; Descargar PDF</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="slide-card">
+        <a href="pdf/slides/practicas/cap05-yarp.pdf" download="slides_cap05-yarp.pdf">
+          <img class="slide-thumbnail" src="img/slides/practicas/cap05-yarp.png" alt="Portada diapositivas Capítulo 5" />
+          <div class="slide-info">
+            <span class="slide-label">Capítulo 5</span>
+            <p class="slide-title">YARP (Yet Another Robot Platform)</p>
+            <span class="slide-dl">&#8595; Descargar PDF</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="slide-card">
+        <a href="pdf/slides/practicas/cap06-orocos.pdf" download="slides_cap06-orocos.pdf">
+          <img class="slide-thumbnail" src="img/slides/practicas/cap06-orocos.png" alt="Portada diapositivas Capítulo 6" />
+          <div class="slide-info">
+            <span class="slide-label">Capítulo 6</span>
+            <p class="slide-title">OROCOS (Open Robot Control Software)</p>
+            <span class="slide-dl">&#8595; Descargar PDF</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="slide-card">
+        <a href="pdf/slides/practicas/cap07-naoqi.pdf" download="slides_cap07-naoqi.pdf">
+          <img class="slide-thumbnail" src="img/slides/practicas/cap07-naoqi.png" alt="Portada diapositivas Capítulo 7" />
+          <div class="slide-info">
+            <span class="slide-label">Capítulo 7</span>
+            <p class="slide-title">NaoQi/Qi (SoftBank Robotics)</p>
+            <span class="slide-dl">&#8595; Descargar PDF</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="slide-card">
+        <a href="pdf/slides/practicas/cap08-robocomp.pdf" download="slides_cap08-robocomp.pdf">
+          <img class="slide-thumbnail" src="img/slides/practicas/cap08-robocomp.png" alt="Portada diapositivas Capítulo 8" />
+          <div class="slide-info">
+            <span class="slide-label">Capítulo 8</span>
+            <p class="slide-title">RoboComp (Robotics Component Framework)</p>
+            <span class="slide-dl">&#8595; Descargar PDF</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="slide-card">
+        <a href="pdf/slides/practicas/cap09-dora.pdf" download="slides_cap09-dora.pdf">
+          <img class="slide-thumbnail" src="img/slides/practicas/cap09-dora.png" alt="Portada diapositivas Capítulo 9" />
+          <div class="slide-info">
+            <span class="slide-label">Capítulo 9</span>
+            <p class="slide-title">DORA (Dataflow-Oriented Robotic Architecture)</p>
+            <span class="slide-dl">&#8595; Descargar PDF</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="slide-card">
+        <a href="pdf/slides/practicas/cap10-magpie.pdf" download="slides_cap10-magpie.pdf">
+          <img class="slide-thumbnail" src="img/slides/practicas/cap10-magpie.png" alt="Portada diapositivas Capítulo 10" />
+          <div class="slide-info">
+            <span class="slide-label">Capítulo 10</span>
+            <p class="slide-title">MAGPIE (Message Abstraction &amp; General-Purpose Integration Engine)</p>
+            <span class="slide-dl">&#8595; Descargar PDF</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="slide-card">
+        <a href="pdf/slides/practicas/cap11-openrr.pdf" download="slides_cap11-openrr.pdf">
+          <img class="slide-thumbnail" src="img/slides/practicas/cap11-openrr.png" alt="Portada diapositivas Capítulo 11" />
+          <div class="slide-info">
+            <span class="slide-label">Capítulo 11</span>
+            <p class="slide-title">OpenRR: abstracción de interfaces y control robótico en Rust</p>
+            <span class="slide-dl">&#8595; Descargar PDF</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="slide-card">
+        <a href="pdf/slides/practicas/cap12-copper.pdf" download="slides_cap12-copper.pdf">
+          <img class="slide-thumbnail" src="img/slides/practicas/cap12-copper.png" alt="Portada diapositivas Capítulo 12" />
+          <div class="slide-info">
+            <span class="slide-label">Capítulo 12</span>
+            <p class="slide-title">Copper-rs: ejecución de aplicaciones robóticas mediante grafos de tareas</p>
+            <span class="slide-dl">&#8595; Descargar PDF</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="slide-card">
+        <a href="pdf/slides/practicas/cap13-zenoh-iceoryx.pdf" download="slides_cap13-zenoh-iceoryx.pdf">
+          <img class="slide-thumbnail" src="img/slides/practicas/cap13-zenoh-iceoryx.png" alt="Portada diapositivas Capítulo 13" />
+          <div class="slide-info">
+            <span class="slide-label">Capítulo 13</span>
+            <p class="slide-title">Zenoh e iceoryx2: distribución de datos y comunicación mediante memoria compartida</p>
+            <span class="slide-dl">&#8595; Descargar PDF</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="slide-card">
+        <a href="pdf/slides/practicas/cap14-hiroz.pdf" download="slides_cap14-hiroz.pdf">
+          <img class="slide-thumbnail" src="img/slides/practicas/cap14-hiroz.png" alt="Portada diapositivas Capítulo 14" />
+          <div class="slide-info">
+            <span class="slide-label">Capítulo 14</span>
+            <p class="slide-title">Hiroz: compatibilidad de interfaces ROS 2 sobre Zenoh</p>
+            <span class="slide-dl">&#8595; Descargar PDF</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="slide-card">
+        <a href="pdf/slides/practicas/cap15-lerobot.pdf" download="slides_cap15-lerobot.pdf">
+          <img class="slide-thumbnail" src="img/slides/practicas/cap15-lerobot.png" alt="Portada diapositivas Capítulo 15" />
+          <div class="slide-info">
+            <span class="slide-label">Capítulo 15</span>
+            <p class="slide-title">LeRobot: aprendizaje e integración robótica</p>
+            <span class="slide-dl">&#8595; Descargar PDF</span>
+          </div>
+        </a>
+      </div>
+
+    </div>
+    <p class="group-title">Integración y comparación</p>
+    <div class="slides-grid">
+      <div class="slide-card">
+        <a href="pdf/slides/practicas/cap16-puentes.pdf" download="slides_cap16-puentes.pdf">
+          <img class="slide-thumbnail" src="img/slides/practicas/cap16-puentes.png" alt="Portada diapositivas Capítulo 16" />
+          <div class="slide-info">
+            <span class="slide-label">Capítulo 16</span>
+            <p class="slide-title">Puentes e integración entre tecnologías</p>
+            <span class="slide-dl">&#8595; Descargar PDF</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="slide-card">
+        <a href="pdf/slides/practicas/cap17-comparacion.pdf" download="slides_cap17-comparacion.pdf">
+          <img class="slide-thumbnail" src="img/slides/practicas/cap17-comparacion.png" alt="Portada diapositivas Capítulo 17" />
+          <div class="slide-info">
+            <span class="slide-label">Capítulo 17</span>
+            <p class="slide-title">Comparación de características y evaluación experimental</p>
+            <span class="slide-dl">&#8595; Descargar PDF</span>
+          </div>
+        </a>
+      </div>
+
+    </div>
+    <p class="group-title">Prácticas de laboratorio</p>
+    <div class="slides-grid">
+      <div class="slide-card">
+        <a href="pdf/slides/practicas/practica1-intro-ros.pdf" download="slides_practica1-intro-ros.pdf">
+          <img class="slide-thumbnail" src="img/slides/practicas/practica1-intro-ros.png" alt="Portada diapositivas Práctica 1" />
+          <div class="slide-info">
+            <span class="slide-label">Práctica 1</span>
+            <p class="slide-title">Introducción a ROS</p>
+            <span class="slide-dl">&#8595; Descargar PDF</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="slide-card">
+        <a href="pdf/slides/practicas/practica2-turtlebot3.pdf" download="slides_practica2-turtlebot3.pdf">
+          <img class="slide-thumbnail" src="img/slides/practicas/practica2-turtlebot3.png" alt="Portada diapositivas Práctica 2" />
+          <div class="slide-info">
+            <span class="slide-label">Práctica 2</span>
+            <p class="slide-title">TurtleBot3 - Navegación y TFs</p>
+            <span class="slide-dl">&#8595; Descargar PDF</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="slide-card">
+        <a href="pdf/slides/practicas/practica3-yarp.pdf" download="slides_practica3-yarp.pdf">
+          <img class="slide-thumbnail" src="img/slides/practicas/practica3-yarp.png" alt="Portada diapositivas Práctica 3" />
+          <div class="slide-info">
+            <span class="slide-label">Práctica 3</span>
+            <p class="slide-title">YARP - Puertos y Comunicación</p>
+            <span class="slide-dl">&#8595; Descargar PDF</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="slide-card">
+        <a href="pdf/slides/practicas/practica4-ros2-tf.pdf" download="slides_practica4-ros2-tf.pdf">
+          <img class="slide-thumbnail" src="img/slides/practicas/practica4-ros2-tf.png" alt="Portada diapositivas Práctica 4" />
+          <div class="slide-info">
+            <span class="slide-label">Práctica 4</span>
+            <p class="slide-title">ROS 2 - Transformaciones de Coordenadas</p>
+            <span class="slide-dl">&#8595; Descargar PDF</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="slide-card">
+        <a href="pdf/slides/practicas/practica5-rb1.pdf" download="slides_practica5-rb1.pdf">
+          <img class="slide-thumbnail" src="img/slides/practicas/practica5-rb1.png" alt="Portada diapositivas Práctica 5" />
+          <div class="slide-info">
+            <span class="slide-label">Práctica 5</span>
+            <p class="slide-title">Robot RB1 - Despliegue Real</p>
+            <span class="slide-dl">&#8595; Descargar PDF</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="slide-card">
+        <a href="pdf/slides/practicas/practica6-latencia-jitter.pdf" download="slides_practica6-latencia-jitter.pdf">
+          <img class="slide-thumbnail" src="img/slides/practicas/practica6-latencia-jitter.png" alt="Portada diapositivas Práctica 6" />
+          <div class="slide-info">
+            <span class="slide-label">Práctica 6</span>
+            <p class="slide-title">Evaluación de Latencia y Jitter</p>
+            <span class="slide-dl">&#8595; Descargar PDF</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="slide-card">
+        <a href="pdf/slides/practicas/practica7-ros2-qos-executors.pdf" download="slides_practica7-ros2-qos-executors.pdf">
+          <img class="slide-thumbnail" src="img/slides/practicas/practica7-ros2-qos-executors.png" alt="Portada diapositivas Práctica 7" />
+          <div class="slide-info">
+            <span class="slide-label">Práctica 7</span>
+            <p class="slide-title">QoS, Executors y Callbacks en ROS 2</p>
+            <span class="slide-dl">&#8595; Descargar PDF</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="slide-card">
+        <a href="pdf/slides/practicas/practica8-magpie.pdf" download="slides_practica8-magpie.pdf">
+          <img class="slide-thumbnail" src="img/slides/practicas/practica8-magpie.png" alt="Portada diapositivas Práctica 8" />
+          <div class="slide-info">
+            <span class="slide-label">Práctica 8</span>
+            <p class="slide-title">MAGPIE — streaming, RPC y pipeline multiproceso</p>
+            <span class="slide-dl">&#8595; Descargar PDF</span>
+          </div>
+        </a>
+      </div>
+
+    </div>
+    <p class="group-title">Apéndices</p>
+    <div class="slides-grid">
+      <div class="slide-card">
+        <a href="pdf/slides/practicas/apendiceA-configuracion.pdf" download="slides_apendiceA-configuracion.pdf">
+          <img class="slide-thumbnail" src="img/slides/practicas/apendiceA-configuracion.png" alt="Portada diapositivas Apéndice A" />
+          <div class="slide-info">
+            <span class="slide-label">Apéndice A</span>
+            <p class="slide-title">Configuración de Entornos</p>
+            <span class="slide-dl">&#8595; Descargar PDF</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="slide-card">
+        <a href="pdf/slides/practicas/apendiceB-glosario.pdf" download="slides_apendiceB-glosario.pdf">
+          <img class="slide-thumbnail" src="img/slides/practicas/apendiceB-glosario.png" alt="Portada diapositivas Apéndice B" />
+          <div class="slide-info">
+            <span class="slide-label">Apéndice B</span>
+            <p class="slide-title">Glosario de Términos</p>
+            <span class="slide-dl">&#8595; Descargar PDF</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="slide-card">
+        <a href="pdf/slides/practicas/apendiceC-referencias.pdf" download="slides_apendiceC-referencias.pdf">
+          <img class="slide-thumbnail" src="img/slides/practicas/apendiceC-referencias.png" alt="Portada diapositivas Apéndice C" />
+          <div class="slide-info">
+            <span class="slide-label">Apéndice C</span>
+            <p class="slide-title">Referencias y Recursos Adicionales</p>
+            <span class="slide-dl">&#8595; Descargar PDF</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="slide-card">
+        <a href="pdf/slides/practicas/apendiceD-middleware-microservicios.pdf" download="slides_apendiceD-middleware-microservicios.pdf">
+          <img class="slide-thumbnail" src="img/slides/practicas/apendiceD-middleware-microservicios.png" alt="Portada diapositivas Apéndice D" />
+          <div class="slide-info">
+            <span class="slide-label">Apéndice D</span>
+            <p class="slide-title">Middleware y microservicios (versión anterior)</p>
+            <span class="slide-dl">&#8595; Descargar PDF</span>
+          </div>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CÓMO CITAR -->
+  <section>
+    <h2>Cómo citar</h2>
+    <p class="section-intro">Si utilizas estos libros en tu investigación o docencia, puedes citarlos con la siguiente entrada BibTeX:</p>
+    <div class="bibtex-wrapper">
+      <button class="bibtex-copy" onclick="copyBibtex()" aria-label="Copiar BibTeX al portapapeles">Copiar</button>
+      <pre class="bibtex-block" id="bibtex-entry">@book{rodriguezlera2026middleware,
+  author    = {Rodr{\'{i}}guez Lera, Francisco J.},
+  title     = {Middleware para Rob{\'{o}}tica e Inteligencia Artificial},
+  subtitle  = {Fundamentos y Abstracciones / Implementaci{\'{o}}n y Pr{\'{a}}cticas},
+  publisher = {Universidad de Le{\'{o}}n},
+  year      = {2026},
+  note      = {2 vol{\'{u}}menes},
+  url       = {https://github.com/fjrodl/middleware-book-muria},
+  license   = {CC BY-NC-ND 4.0}
+}</pre>
+    </div>
+  </section>
+
+  <!-- USO DE IA GENERATIVA -->
+  <section>
+    <h2>Uso de IA generativa</h2>
+    <p class="section-intro">
+      Este material se ha elaborado con asistencia de herramientas de inteligencia artificial
+      generativa para tareas de redacción, revisión y producción de código y LaTeX. El modelo
+      empleado en el entorno de trabajo del autor es <strong>DeepSeek-V4-Flash</strong>; en el
+      proyecto se han considerado además otros modelos como <strong>GPT-6</strong> (OpenAI) y
+      <strong>Claude Sonnet 4.6</strong> (Anthropic). Todo el contenido ha sido revisado y
+      validado por el autor, que asume la responsabilidad sobre el texto, el código y las
+      afirmaciones técnicas.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <p>
+      &copy; 2026 Francisco J. Rodríguez Lera -
+      Distribuido bajo licencia <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a>.
+    </p>
+    <p>Universidad de León - Instituto I4 - Escuela de Ingenierías Industrial e Informática</p>
+  </div>
+</footer>
+
+<script>
+function copyBibtex() {
+  const text = document.getElementById('bibtex-entry').textContent;
+  navigator.clipboard.writeText(text).then(function() {
+    const btn = document.querySelector('.bibtex-copy');
+    btn.textContent = '\u2713 Copiado';
+    btn.classList.add('copied');
+    setTimeout(function() {
+      btn.textContent = 'Copiar';
+      btn.classList.remove('copied');
+    }, 2000);
+  });
+}
+</script>
+</body>
+</html>
