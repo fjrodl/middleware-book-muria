@@ -44,7 +44,8 @@ Los PDFs, portadas y miniaturas se actualizan desde el repositorio privado
 `.github/workflows/publish-public.yml`. Cada push a la rama `main` del repo
 privado compila los dos volúmenes, regenera todas las diapositivas, renderiza
 las miniaturas y hace commit/push en este repositorio público. El Volumen II
-incluye el capítulo de Microsoft Robotics Developer Studio (MRDS).
+incluye los capítulos de MRDS, GenoM/GenoM3, ROCK, eCAL, GXF y la ampliación de frameworks
+reactivos, cognitivos, industrial/cloud, aprendizaje y control en tiempo real.
 
 ## Actualización manual
 
