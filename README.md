@@ -42,8 +42,9 @@ garantiza que los ficheros se sirvan tal cual.
 Los PDFs, portadas y miniaturas se actualizan desde el repositorio privado
 `fjrodl/middleware-book-and-agents` mediante el workflow
 `.github/workflows/publish-public.yml`. Cada push a la rama `main` del repo
-privado compila los dos volúmenes, regenera las 43 diapositivas, renderiza
-las miniaturas y hace commit/push en este repositorio público.
+privado compila los dos volúmenes, regenera todas las diapositivas, renderiza
+las miniaturas y hace commit/push en este repositorio público. El Volumen II
+incluye el capítulo de Microsoft Robotics Developer Studio (MRDS).
 
 ## Actualización manual
 
